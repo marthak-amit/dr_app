@@ -8,7 +8,6 @@ import '../mock/mock_appointments.dart';
 import '../mock/mock_doctors.dart';
 import '../mock/mock_health.dart';
 import '../mock/mock_patients.dart';
-import '../mock/mock_specialties.dart';
 import '../models/models.dart';
 import 'slot_generator.dart';
 
@@ -16,7 +15,6 @@ export '../mock/mock_clinics.dart';
 export '../mock/mock_doctors.dart';
 export '../mock/mock_health.dart' show mockLabTests;
 export '../mock/mock_patients.dart';
-export '../mock/mock_specialties.dart';
 export '../models/models.dart';
 
 // ───────────────────────── App-level state ─────────────────────────
@@ -44,13 +42,6 @@ class SessionNotifier extends Notifier<SessionState> {
 final sessionProvider = NotifierProvider<SessionNotifier, SessionState>(SessionNotifier.new);
 
 // ───────────────────────── Catalogue (read-only) ─────────────────────────
-
-final specialtiesProvider = Provider<List<Specialty>>((_) => mockSpecialties);
-
-final doctorsProvider = FutureProvider<List<Doctor>>((ref) async {
-  await fakeLatency();
-  return mockDoctors;
-});
 
 /// Synchronous lookup (no latency) – use inside lists/cards.
 final doctorProvider = Provider.family<Doctor, String>((ref, id) => doctorById(id));

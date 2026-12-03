@@ -51,7 +51,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Si
                 Text('Manage your appointments', style: context.tt.bodyMedium),
               ]),
             ),
-            AppIconButton(icon: Icons.add_rounded, color: p.onPrimary, bg: p.primary, onTap: () => context.push(Routes.search()), tooltip: 'Book new'),
+            AppIconButton(icon: Icons.add_rounded, color: p.onPrimary, bg: p.primary, onTap: () => context.push(Routes.book(kPracticeDoctorId)), tooltip: 'Book new'),
           ]),
         ),
         TabBar(
@@ -111,7 +111,7 @@ class _VisitList extends ConsumerWidget {
                     title: title,
                     message: msg,
                     actionLabel: status == AppointmentStatus.cancelled ? null : 'Book now',
-                    onAction: () => context.push(Routes.search()),
+                    onAction: () => context.push(Routes.book(kPracticeDoctorId)),
                   ),
                 ),
               ),

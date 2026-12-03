@@ -2,6 +2,6 @@
 class AppConfig {
   AppConfig._();
   static const appName = 'MediQ';
-  static const tagline = 'Your doctor, on time.';
+  static const tagline = 'Dr. Rakesh Patel · Cardiology';
   static const supportPhone = '+91 79 4000 1234';
 }

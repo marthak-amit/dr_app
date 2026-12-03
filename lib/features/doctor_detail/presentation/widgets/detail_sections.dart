@@ -15,7 +15,7 @@ class StatTile extends StatelessWidget {
     final p = context.pal;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-      decoration: BoxDecoration(color: p.surface, borderRadius: AppRadius.rLg, border: Border.all(color: p.border)),
+      decoration: BoxDecoration(color: p.surface, borderRadius: BorderRadius.circular(24), border: Border.all(color: p.border)),
       child: Column(children: [
         Container(width: 38, height: 38, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Icon(icon, size: 20, color: color)),
         const SizedBox(height: 8),
@@ -118,18 +118,6 @@ class ClinicCard extends StatelessWidget {
       child: ClipRRect(
         borderRadius: AppRadius.rXl,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Stack(children: [
-            SizedBox(height: 120, width: double.infinity, child: Image.asset(clinic.image, fit: BoxFit.cover, cacheWidth: 900)),
-            Positioned(
-              right: 12,
-              top: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(color: p.surface.withValues(alpha: .92), borderRadius: AppRadius.rPill),
-                child: RatingBadge(rating: clinic.rating),
-              ),
-            ),
-          ]),
           Stack(children: [
             MapSnapshot(height: 130, seed: clinic.id.hashCode),
             Positioned(

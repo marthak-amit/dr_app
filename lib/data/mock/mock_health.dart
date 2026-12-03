@@ -5,30 +5,30 @@ DateTime _ago(int d, [int h = 0]) => DateTime.now().subtract(Duration(days: d, h
 
 List<Prescription> buildMockPrescriptions() => [
       Prescription(
-        id: 'rx1', doctorId: 'd7', patientName: 'Amit Marthak', date: _ago(6), diagnosis: 'Viral fever with body ache',
+        id: 'rx1', doctorId: 'd2', patientName: 'Amit Marthak', date: _ago(6), diagnosis: 'Stage 1 hypertension – follow-up',
         medicines: const [
-          Medicine(name: 'Paracetamol', strength: '650 mg', dosage: '1-1-1', duration: '5 days', instructions: 'After food'),
-          Medicine(name: 'Cetirizine', strength: '10 mg', dosage: '0-0-1', duration: '5 days', instructions: 'At bedtime'),
-          Medicine(name: 'ORS Sachet', strength: '', dosage: '1-0-1', duration: '3 days', instructions: 'Dissolve in 1L water'),
+          Medicine(name: 'Telmisartan', strength: '40 mg', dosage: '1-0-0', duration: '30 days', instructions: 'After breakfast'),
+          Medicine(name: 'Amlodipine', strength: '5 mg', dosage: '0-0-1', duration: '30 days', instructions: 'After dinner'),
+          Medicine(name: 'Ecosprin', strength: '75 mg', dosage: '0-1-0', duration: '30 days', instructions: 'After lunch'),
         ],
-        advice: 'Plenty of fluids and rest. Avoid cold beverages. Review if fever persists beyond 3 days.', followUp: _ago(-1),
+        advice: 'Limit salt to <5 g/day, 30 minutes of brisk walking daily. Home BP log twice a day. Review in 4 weeks.', followUp: _ago(-22),
       ),
       Prescription(
-        id: 'rx2', doctorId: 'd11', patientName: 'Sunita Marthak', date: _ago(18), diagnosis: 'Type 2 Diabetes Mellitus',
+        id: 'rx2', doctorId: 'd2', patientName: 'Sunita Marthak', date: _ago(18), diagnosis: 'Dyslipidemia with type 2 diabetes',
         medicines: const [
-          Medicine(name: 'Metformin SR', strength: '500 mg', dosage: '1-0-1', duration: '30 days', instructions: 'After meals'),
-          Medicine(name: 'Glimepiride', strength: '1 mg', dosage: '1-0-0', duration: '30 days', instructions: 'Before breakfast'),
-          Medicine(name: 'Vitamin D3', strength: '60,000 IU', dosage: '1 weekly', duration: '8 weeks', instructions: 'After lunch'),
+          Medicine(name: 'Rosuvastatin', strength: '10 mg', dosage: '0-0-1', duration: '60 days', instructions: 'At bedtime'),
+          Medicine(name: 'Metformin SR', strength: '500 mg', dosage: '1-0-1', duration: '60 days', instructions: 'After meals'),
+          Medicine(name: 'Omega-3', strength: '1 g', dosage: '1-0-0', duration: '60 days', instructions: 'After breakfast'),
         ],
-        advice: 'Low-GI diet, 30 min walk daily. HbA1c in 3 months.', followUp: _ago(-72),
+        advice: 'Low-fat, low-GI diet. Repeat lipid profile & HbA1c in 8 weeks.', followUp: _ago(-40),
       ),
       Prescription(
-        id: 'rx3', doctorId: 'd5', patientName: 'Pooja Marthak', date: _ago(33), diagnosis: 'Allergic contact dermatitis',
+        id: 'rx3', doctorId: 'd2', patientName: 'Pooja Marthak', date: _ago(33), diagnosis: 'Palpitations – benign (normal ECG/Echo)',
         medicines: const [
-          Medicine(name: 'Levocetirizine', strength: '5 mg', dosage: '0-0-1', duration: '7 days', instructions: 'At bedtime'),
-          Medicine(name: 'Mometasone cream', strength: '0.1%', dosage: '0-1-1', duration: '10 days', instructions: 'Apply thin layer on affected area'),
+          Medicine(name: 'Metoprolol', strength: '25 mg', dosage: '1-0-1', duration: '14 days', instructions: 'After food'),
+          Medicine(name: 'Magnesium + B-complex', strength: '', dosage: '0-1-0', duration: '30 days', instructions: 'After lunch'),
         ],
-        advice: 'Avoid harsh soaps and fragrances. Use a mild moisturiser.',
+        advice: 'Reduce caffeine, stay hydrated, sleep 7–8 hours. Come back if palpitations persist.',
       ),
     ];
 
@@ -37,29 +37,29 @@ List<HealthRecord> buildMockRecords() => [
       HealthRecord(id: 'r2', title: 'Lipid Profile', kind: RecordKind.lab, date: _ago(20), sizeKb: 356, source: 'Dr. Lal PathLabs'),
       HealthRecord(id: 'r3', title: 'HbA1c & Fasting Sugar', kind: RecordKind.lab, date: _ago(35), sizeKb: 298, source: 'Metropolis'),
       HealthRecord(id: 'r4', title: 'Chest X-Ray (PA view)', kind: RecordKind.xray, date: _ago(48), sizeKb: 2480, source: 'CityCare Imaging', isPdf: false),
-      HealthRecord(id: 'r5', title: 'Knee X-Ray (AP/Lateral)', kind: RecordKind.xray, date: _ago(95), sizeKb: 3120, source: 'LifeLine Radiology', isPdf: false),
-      HealthRecord(id: 'r6', title: 'Rx – Viral fever', kind: RecordKind.prescription, date: _ago(6), sizeKb: 180, source: 'Dr. Kavita Trivedi'),
-      HealthRecord(id: 'r7', title: 'Rx – Diabetes review', kind: RecordKind.prescription, date: _ago(18), sizeKb: 205, source: 'Dr. Farah Khan'),
+      HealthRecord(id: 'r5', title: 'Chest X-Ray (follow-up)', kind: RecordKind.xray, date: _ago(95), sizeKb: 3120, source: 'CityCare Imaging', isPdf: false),
+      HealthRecord(id: 'r6', title: 'Rx – Hypertension follow-up', kind: RecordKind.prescription, date: _ago(6), sizeKb: 180, source: 'Dr. Rakesh Patel'),
+      HealthRecord(id: 'r7', title: 'Rx – Lipid & diabetes review', kind: RecordKind.prescription, date: _ago(18), sizeKb: 205, source: 'Dr. Rakesh Patel'),
       HealthRecord(id: 'r8', title: 'Thyroid Profile (T3, T4, TSH)', kind: RecordKind.lab, date: _ago(110), sizeKb: 264, source: 'Thyrocare Labs'),
     ];
 
 List<AppNotification> buildMockNotifications() => [
       AppNotification(id: 'n1', title: 'Your turn is near!', body: 'You are #4 in line at CityCare Clinic. Estimated wait: 24 min.', time: _ago(0).subtract(const Duration(minutes: 5)), type: NotificationType.queue),
-      AppNotification(id: 'n2', title: 'Appointment confirmed', body: 'Video consult with Dr. Priya Shah is confirmed for the day after tomorrow, 11:30 AM.', time: _ago(0, 2), type: NotificationType.appointment),
-      AppNotification(id: 'n3', title: 'Time for Metformin 💊', body: 'Take 1 tablet of Metformin 500 mg after lunch.', time: _ago(0, 4), type: NotificationType.reminder, read: true),
-      AppNotification(id: 'n4', title: 'Lab report ready', body: 'Your CBC report from Thyrocare is now available in Records.', time: _ago(1), type: NotificationType.report),
-      AppNotification(id: 'n5', title: 'Flat 20% off on health checkups', body: 'Book a full-body checkup this week and save up to ₹800. Use code MEDIQ20.', time: _ago(2), type: NotificationType.offer, read: true),
-      AppNotification(id: 'n6', title: 'Prescription received', body: 'Dr. Kavita Trivedi has shared a new prescription with you.', time: _ago(6), type: NotificationType.report, read: true),
-      AppNotification(id: 'n7', title: 'Appointment reminder', body: 'You have a visit with Dr. Anjali Mehta in 5 days.', time: _ago(7), type: NotificationType.appointment, read: true),
+      AppNotification(id: 'n2', title: 'Appointment confirmed', body: 'Video consult with Dr. Rakesh Patel is confirmed for the day after tomorrow, 11:30 AM.', time: _ago(0, 2), type: NotificationType.appointment),
+      AppNotification(id: 'n3', title: 'Time for Ecosprin 💊', body: 'Take 1 tablet of Ecosprin 75 mg after lunch.', time: _ago(0, 4), type: NotificationType.reminder, read: true),
+      AppNotification(id: 'n4', title: 'Lab report ready', body: 'Your lipid profile is ready in Records. Dr. Patel will review it at your visit.', time: _ago(1), type: NotificationType.report),
+      AppNotification(id: 'n5', title: 'Heart health check-up offer', body: 'Book the Heart Health Package this week and save up to ₹900. Use code HEART20.', time: _ago(2), type: NotificationType.offer, read: true),
+      AppNotification(id: 'n6', title: 'Prescription received', body: 'Dr. Rakesh Patel has shared a new prescription with you.', time: _ago(6), type: NotificationType.report, read: true),
+      AppNotification(id: 'n7', title: 'Appointment reminder', body: 'Follow-up with Dr. Rakesh Patel in 5 days. Bring your BP log.', time: _ago(7), type: NotificationType.appointment, read: true),
     ];
 
 List<MedicineReminder> buildMockReminders() => const [
-      MedicineReminder(id: 'm1', medicine: 'Amlodipine 5 mg', dose: '1 tablet', time: TimeOfDay(hour: 8, minute: 0), note: 'After breakfast', taken: true),
-      MedicineReminder(id: 'm2', medicine: 'Vitamin D3', dose: '1 capsule', time: TimeOfDay(hour: 9, minute: 30), note: 'With milk', taken: true),
-      MedicineReminder(id: 'm3', medicine: 'Metformin 500 mg', dose: '1 tablet', time: TimeOfDay(hour: 13, minute: 30), note: 'After lunch'),
-      MedicineReminder(id: 'm4', medicine: 'Omega-3', dose: '1 softgel', time: TimeOfDay(hour: 17, minute: 0), note: 'After snacks'),
+      MedicineReminder(id: 'm1', medicine: 'Telmisartan 40 mg', dose: '1 tablet', time: TimeOfDay(hour: 8, minute: 0), note: 'After breakfast', taken: true),
+      MedicineReminder(id: 'm2', medicine: 'Omega-3', dose: '1 softgel', time: TimeOfDay(hour: 9, minute: 30), note: 'With milk', taken: true),
+      MedicineReminder(id: 'm3', medicine: 'Ecosprin 75 mg', dose: '1 tablet', time: TimeOfDay(hour: 13, minute: 30), note: 'After lunch'),
+      MedicineReminder(id: 'm4', medicine: 'Rosuvastatin 10 mg', dose: '1 tablet', time: TimeOfDay(hour: 17, minute: 0), note: 'After snacks'),
       MedicineReminder(id: 'm5', medicine: 'Amlodipine 5 mg', dose: '1 tablet', time: TimeOfDay(hour: 21, minute: 0), note: 'After dinner'),
-      MedicineReminder(id: 'm6', medicine: 'Cetirizine 10 mg', dose: '1 tablet', time: TimeOfDay(hour: 22, minute: 0), note: 'At bedtime'),
+      MedicineReminder(id: 'm6', medicine: 'Rosuvastatin 10 mg', dose: '1 tablet', time: TimeOfDay(hour: 22, minute: 0), note: 'At bedtime'),
     ];
 
 const mockLabTests = <LabTest>[
@@ -89,7 +89,7 @@ List<VitalEntry> buildMockVitals() {
 List<ChatMessage> buildMockChat() {
   DateTime t(int m) => DateTime.now().subtract(Duration(minutes: m));
   return [
-    ChatMessage(id: 'c1', text: 'Hello! Welcome to CityCare Clinic 👋 How can we help you today?', fromMe: false, time: t(42)),
+    ChatMessage(id: 'c1', text: 'Hello! Welcome to CityCare Heart Clinic 👋 You are chatting with Dr. Patel\'s front desk. How can we help?', fromMe: false, time: t(42)),
     ChatMessage(id: 'c2', text: 'Hi, I have an appointment with Dr. Patel today. Can I reach 15 minutes late?', fromMe: true, time: t(40)),
     ChatMessage(id: 'c3', text: 'Sure, no problem. Your token is #6 and there are 3 patients ahead of you, so you should be fine.', fromMe: false, time: t(38)),
     ChatMessage(id: 'c4', text: 'Great, thank you! Should I bring my old reports?', fromMe: true, time: t(36)),

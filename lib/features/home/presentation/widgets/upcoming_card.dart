@@ -74,10 +74,10 @@ class NoUpcomingCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('No upcoming visits', style: context.tt.titleSmall),
-            Text('Book a doctor in under a minute.', style: context.tt.bodySmall),
+            Text('Book a visit with your doctor in a minute.', style: context.tt.bodySmall),
           ]),
         ),
-        AppButton(label: 'Book', expand: false, size: AppButtonSize.small, variant: AppButtonVariant.accent, onPressed: () => context.push(Routes.search())),
+        AppButton(label: 'Book', expand: false, size: AppButtonSize.small, variant: AppButtonVariant.accent, onPressed: () => context.push(Routes.book(kPracticeDoctorId))),
       ]),
     );
   }

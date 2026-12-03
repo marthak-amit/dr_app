@@ -35,7 +35,6 @@ import '../../features/records/presentation/screens/record_folder_screen.dart';
 import '../../features/records/presentation/screens/record_preview_screen.dart';
 import '../../features/records/presentation/screens/records_screen.dart';
 import '../../features/reminders/presentation/screens/reminders_screen.dart';
-import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/video/presentation/screens/video_call_screen.dart';
 import '../../features/vitals/presentation/screens/vitals_screen.dart';
 import '../widgets/main_shell.dart';
@@ -87,11 +86,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
 
       // ── Patient pushed screens (above the shell) ──
-      GoRoute(
-        path: '/search',
-        parentNavigatorKey: _rootKey,
-        pageBuilder: (c, s) => _page(s, SearchScreen(specialtyId: s.uri.queryParameters['specialty'], autofocus: s.uri.queryParameters['focus'] == '1')),
-      ),
       GoRoute(
         path: '/doc/:id',
         parentNavigatorKey: _rootKey,

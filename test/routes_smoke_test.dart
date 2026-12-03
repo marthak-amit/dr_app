@@ -17,8 +17,6 @@ const _routes = <String>[
   '/appointments',
   '/records',
   '/profile',
-  '/search',
-  '/search?specialty=cardio',
   '/doc/d1',
   '/doc/d4',
   '/book/d2',

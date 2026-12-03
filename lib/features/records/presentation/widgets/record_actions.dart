@@ -8,7 +8,7 @@ import 'record_tile.dart';
 
 /// Doctor picker sheet → snackbar confirmation.
 Future<void> shareWithDoctor(BuildContext context, HealthRecord r) async {
-  final docs = ['d2', 'd1', 'd7', 'd11'].map(doctorById).toList();
+  final docs = [practiceDoctor];
   final picked = await showAppBottomSheet<Doctor>(
     context,
     title: 'Share with doctor',

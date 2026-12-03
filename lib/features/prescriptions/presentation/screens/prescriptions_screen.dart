@@ -25,7 +25,7 @@ class PrescriptionsScreen extends ConsumerWidget {
         error: (_, __) => ErrorState(onRetry: () => ref.invalidate(prescriptionsProvider)),
         data: (all) {
           if (all.isEmpty) {
-            return EmptyState(icon: Icons.description_outlined, title: 'No prescriptions yet', message: 'Prescriptions from your doctors will appear here after each consultation.', actionLabel: 'Book a consultation', onAction: () => context.push(Routes.search()));
+            return EmptyState(icon: Icons.description_outlined, title: 'No prescriptions yet', message: 'Prescriptions from your doctors will appear here after each consultation.', actionLabel: 'Book a consultation', onAction: () => context.push(Routes.book(kPracticeDoctorId)));
           }
           final patients = {for (final r in all) r.patientName}.toList();
           final list = all.where((r) {

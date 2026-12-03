@@ -16,10 +16,8 @@ class Routes {
   static const profile = '/profile';
 
   // Patient pushed screens
-  static String search({String? specialty, bool focus = false}) {
-    final q = <String>[if (specialty != null) 'specialty=$specialty', if (focus) 'focus=1'];
-    return '/search${q.isEmpty ? '' : '?${q.join('&')}'}';
-  }
+  /// Single-doctor app: there is nothing to search – old call sites land on the booking flow.
+  static String search({String? specialty, bool focus = false}) => '/book/d2';
 
   static String doctor(String id, {String heroSuffix = ''}) => '/doc/$id${heroSuffix.isEmpty ? '' : '?hero=$heroSuffix'}';
 

@@ -20,15 +20,6 @@ enum RecordKind { lab, xray, prescription }
 
 enum VitalType { bp, sugar, weight }
 
-class Specialty {
-  const Specialty({required this.id, required this.name, required this.icon, required this.color, required this.tint});
-  final String id;
-  final String name;
-  final String icon; // assets/icons/<icon>.svg
-  final Color color;
-  final Color tint;
-}
-
 class Clinic {
   const Clinic({
     required this.id,
@@ -74,6 +65,9 @@ class Doctor {
     required this.nextAvailable,
     required this.reviews,
     this.isTop = false,
+    this.expertise = const [],
+    this.awards = const [],
+    this.registration = '',
   });
   final String id, name, specialtyId, specialty, photo, about, qualification, clinicId, nextAvailable;
   final Gender gender;
@@ -82,6 +76,8 @@ class Doctor {
   final List<String> languages;
   final bool availableToday, isTop;
   final List<Review> reviews;
+  final List<String> expertise, awards;
+  final String registration;
 
   String get shortName => name.replaceFirst('Dr. ', '');
   String get heroTag => 'doctor-$id';

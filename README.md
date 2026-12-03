@@ -1,6 +1,7 @@
 # MediQ — Doctor Appointment App (clickable prototype)
 
-High-fidelity Flutter prototype of a doctor-appointment app for **patients** and **doctors**.
+High-fidelity Flutter prototype of a **single-doctor practice app** — built around **Dr. Rakesh Patel, Cardiologist** (CityCare Heart Clinic, Ahmedabad).
+Patients book visits, join the live queue, video-consult and keep their heart-health records with *one* doctor; the doctor gets a practice dashboard.
 Everything is mocked locally (no backend, works fully offline). *MediQ is a placeholder name* — change it in
 `lib/core/utils/app_config.dart` (plus `android/app/src/main/AndroidManifest.xml` label and `ios/Runner/Info.plist`).
 
@@ -23,21 +24,22 @@ Login: any 10-digit phone number and **any 6-digit OTP** are accepted.
 
 **Patient app**
 1. Splash → Onboarding (3 slides) → Login (phone + OTP) → Profile setup
-2. Home (greeting, search, live-queue card, upcoming appointment, specialties, top doctors, health tip)
-3. Search & filter (specialty, rating, fee, distance, available today, gender, language, sort)
-4. Doctor list → Doctor detail (hero photo, stats, about, clinic map snapshot, reviews, In-clinic / Video toggle)
-5. Booking flow (date strip + slots → family member → symptoms → summary & coupon → payment UPI / Card / Pay at clinic) → success (Lottie, add to calendar)
-6. Live queue tracker (token, position, wait estimate, doctor status — shared with doctor mode)
-7. Appointments (Upcoming / Completed / Cancelled, reschedule & cancel sheets, detail page)
-8. Video consult (connecting → call UI, timer, mute / camera / chat / end, summary)
-9. Prescriptions (list → detail, signature, "Download PDF")
-10. Medicine reminders (timeline, mark taken, add reminder)
-11. Health vault (folders, mock file picker upload, preview with zoom)
-12. Lab tests (packages, cart, home-collection slot picker)
-13. Vitals (BP / sugar / weight charts + add entry)
-14. Chat with clinic
-15. Notifications
-16. Profile (family members, payment methods, language, settings, dark mode, logout, **Switch to Doctor view**)
+2. Home (greeting, live-queue card, upcoming visit, quick actions, "Your care" hub, Dr. Patel's card, health tip)
+3. Doctor profile — Dr. Patel (hero photo, stats, expertise, awards, clinic map snapshot, reviews, In-clinic / Video toggle)
+4. Booking flow (date strip + slots → family member → symptoms → summary & coupon → payment UPI / Card / Pay at clinic) → success (Lottie, add to calendar)
+5. Live queue tracker (token, position, wait estimate, doctor status — shared with doctor mode)
+6. Appointments (Upcoming / Completed / Cancelled, reschedule & cancel sheets, detail page)
+7. Video consult (connecting → call UI, timer, mute / camera / chat / end, summary)
+8. Prescriptions (list → detail, signature, "Download PDF")
+9. Medicine reminders (timeline, mark taken, add reminder)
+10. Health vault (folders, mock file picker upload, preview with zoom)
+11. Lab tests (packages, cart, home-collection slot picker)
+12. Vitals (BP / sugar / weight charts + add entry)
+13. Chat with the clinic desk
+14. Notifications
+15. Profile (family members, payment methods, language, settings, dark mode, logout, **Switch to Doctor view**)
+
+Modern UI: floating glass navigation pill with an animated selected tab and a centre "Book" button, soft cards, gradients, light + dark.
 
 **Doctor mode** (Profile → *Switch to Doctor view*)
 Dashboard · Queue control (Call next / Skip / Done — updates the patient's live queue) · Patient detail · Rx builder (→ "Send to patient" appears in the patient's prescriptions) · Weekly schedule (block slots, mark leave)
@@ -54,16 +56,18 @@ assets/        images (doctors, clinics, illustrations) · icons (SVG) · lottie
 
 Reusable widgets (`lib/core/widgets/`): `AppButton`, `DoctorCard`, `SlotChip`, `SectionHeader`, `AppBottomSheet`, `EmptyState`, `ErrorState`, `ShimmerList`, `AppCard`, `AppTextField`, `showAppSnack` …
 
+The practice is defined by `kPracticeDoctorId` in `lib/data/mock/mock_doctors.dart` — edit `mockDoctors` / `mockClinics` to rebrand the app for another doctor.
+
 ## Swapping the mock data for a real API
 
 All screens read data **only** through Riverpod providers in `lib/data/repositories/providers.dart`
-(`doctorsProvider`, `appointmentsProvider`, `slotsProvider`, `prescriptionsProvider`, `queueProvider`, …).
+(`doctorProvider`, `appointmentsProvider`, `slotsProvider`, `prescriptionsProvider`, `queueProvider`, …).
 Mock data lives in `lib/data/mock/*.dart` and fake latency comes from `fakeLatency()`.
 
 1. Create an API client (dio / http) and DTO → model mappers next to the models in `lib/data/models/`.
 2. Replace the body of each provider's `build()` / `FutureProvider` (they currently `await fakeLatency()` and return mock lists) with a repository call, e.g.
    ```dart
-   final doctorsProvider = FutureProvider<List<Doctor>>((ref) => ref.watch(doctorRepoProvider).fetchDoctors());
+   final doctorDetailProvider = FutureProvider.family<Doctor, String>((ref, id) => ref.watch(doctorRepoProvider).fetchDoctor(id));
    ```
 3. Mutations (`AppointmentsNotifier.add/cancel/reschedule`, `RemindersNotifier.toggle`, `PrescriptionsNotifier.add`, …) are already the single write path — make them call the API and then update `state`.
 4. `QueueNotifier` is the live queue; swap for a WebSocket / Firestore stream (`StreamProvider`) feeding the same `QueueState`.

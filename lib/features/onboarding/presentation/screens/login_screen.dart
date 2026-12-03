@@ -82,7 +82,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Welcome back 👋', style: context.tt.headlineLarge).animate(delay: 100.ms).fadeIn().slideY(begin: .2),
               const SizedBox(height: 6),
-              Text('Enter your mobile number to book appointments and manage your health.', style: context.tt.bodyMedium).animate(delay: 160.ms).fadeIn(),
+              Text('Enter your mobile number to book visits with Dr. Patel and manage your heart health.', style: context.tt.bodyMedium).animate(delay: 160.ms).fadeIn(),
               const SizedBox(height: 24),
               AppTextField(
                 controller: _phone,

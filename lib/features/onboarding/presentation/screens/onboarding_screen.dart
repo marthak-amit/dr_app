@@ -19,9 +19,9 @@ class _Slide {
 }
 
 const _slides = [
-  _Slide('assets/images/illustrations/onb1.png', 'Find the right doctor', 'Browse 2,400+ verified specialists near you, compare fees and read real patient reviews.'),
-  _Slide('assets/images/illustrations/onb2.png', 'Consult from anywhere', 'Book in-clinic visits or HD video consultations in a few taps — skip the waiting room.'),
-  _Slide('assets/images/illustrations/onb3.png', 'All your health records, one place', 'Prescriptions, lab reports and vitals — securely stored and always within reach.'),
+  _Slide('assets/images/illustrations/onb1.png', 'Meet Dr. Rakesh Patel', 'Your personal cardiologist — 20 years of experience, 12,000+ patients and a calm, unhurried approach.'),
+  _Slide('assets/images/illustrations/onb2.png', 'Skip the waiting room', 'Book a slot, track your live token and walk in just in time — or consult by video from home.'),
+  _Slide('assets/images/illustrations/onb3.png', 'Your heart health, one place', 'Prescriptions, lab reports, BP and sugar logs — securely stored and always within reach.'),
 ];
 
 class _OnboardingScreenState extends State<OnboardingScreen> {

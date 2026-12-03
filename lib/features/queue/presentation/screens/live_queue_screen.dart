@@ -85,7 +85,7 @@ class _LiveQueueScreenState extends ConsumerState<LiveQueueScreen> {
                   title: 'You\'re not in a queue',
                   message: 'Book an in-clinic visit and your live token will show up here on the day of your appointment.',
                   actionLabel: 'Find a doctor',
-                  onAction: () => context.push(Routes.search()),
+                  onAction: () => context.push(Routes.book(kPracticeDoctorId)),
                 )
               : RefreshIndicator(
                   onRefresh: _refresh,

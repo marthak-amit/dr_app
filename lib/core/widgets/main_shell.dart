@@ -1,8 +1,12 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/repositories/providers.dart';
 import '../router/routes.dart';
+import '../utils/formatters.dart';
 import '../theme/app_theme.dart';
 import 'app_bottom_sheet.dart';
 import 'svg_icon.dart';
@@ -82,65 +86,78 @@ class _NavBar extends StatelessWidget {
     Widget item(int i) {
       final t = tabs[i];
       final sel = i == index;
-      return Expanded(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
-            HapticFeedback.selectionClick();
-            onTap(i);
-          },
-          child: SizedBox(
-            height: 62,
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: BoxDecoration(color: sel ? p.primarySoft : Colors.transparent, borderRadius: AppRadius.rPill),
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: Icon(sel ? t.activeIcon : t.icon, key: ValueKey(sel), size: 24, color: sel ? p.primary : p.textTertiary),
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(t.label, maxLines: 1, style: context.tt.labelSmall!.copyWith(color: sel ? p.primary : p.textTertiary, fontWeight: sel ? FontWeight.w700 : FontWeight.w600)),
-            ]),
-          ),
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap(i);
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          height: 46,
+          padding: EdgeInsets.symmetric(horizontal: sel ? 14 : 11),
+          decoration: BoxDecoration(color: sel ? p.primary : Colors.transparent, borderRadius: AppRadius.rPill),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(sel ? t.activeIcon : t.icon, size: 22, color: sel ? p.onPrimary : p.textTertiary),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutCubic,
+              child: sel
+                  ? Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text(t.label, maxLines: 1, style: context.tt.labelMedium!.copyWith(color: p.onPrimary, fontWeight: FontWeight.w700)),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ]),
         ),
       );
     }
 
-    final children = <Widget>[];
-    for (var i = 0; i < tabs.length; i++) {
-      if (fab && i == 2) children.add(const SizedBox(width: 72));
-      children.add(item(i));
-    }
+    final half = tabs.length ~/ 2;
+    final children = <Widget>[
+      for (var i = 0; i < tabs.length; i++) ...[
+        if (fab && i == half) const SizedBox(width: 56),
+        item(i),
+      ],
+    ];
 
-    return Container(
-      padding: EdgeInsets.only(bottom: bottom),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: p.border.withValues(alpha: .6))),
-        boxShadow: [BoxShadow(color: p.shadow, blurRadius: 24, offset: const Offset(0, -6))],
-      ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(14, 0, 14, 10 + bottom),
       child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-        Row(children: children),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(32),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            child: Container(
+              height: 68,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                color: p.surface.withValues(alpha: p.isDark ? .86 : .92),
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(color: p.border.withValues(alpha: .8)),
+              ),
+              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: children),
+            ),
+          ),
+        ),
         if (fab)
           Positioned(
-            top: -22,
+            top: -18,
             child: TapScale(
               onTap: onFab,
               haptic: true,
               child: Container(
-                width: 60,
-                height: 60,
+                width: 62,
+                height: 62,
                 decoration: BoxDecoration(
                   gradient: AppColors.gradientAccent,
                   shape: BoxShape.circle,
-                  border: Border.all(color: p.surface, width: 4),
-                  boxShadow: [BoxShadow(color: p.accent.withValues(alpha: .45), blurRadius: 18, offset: const Offset(0, 8))],
+                  border: Border.all(color: p.bg, width: 4),
+                  boxShadow: [BoxShadow(color: p.accent.withValues(alpha: .5), blurRadius: 20, offset: const Offset(0, 8))],
                 ),
-                child: const Icon(Icons.add_rounded, color: Colors.white, size: 32),
+                child: const Icon(Icons.event_available_rounded, color: Colors.white, size: 28),
               ),
             ),
           ),
@@ -152,7 +169,7 @@ class _NavBar extends StatelessWidget {
 void _showQuickBook(BuildContext context) {
   showAppBottomSheet<void>(
     context,
-    title: 'Quick book',
+    title: 'Book with Dr. Patel',
     builder: (ctx) {
       final p = ctx.pal;
       Widget tile(String icon, String title, String sub, Color c, Color bg, VoidCallback onTap) => Padding(
@@ -174,11 +191,12 @@ void _showQuickBook(BuildContext context) {
               ),
             ),
           );
+      final d = practiceDoctor;
       return Column(children: [
-        tile('stethoscope', 'In-clinic visit', 'Find a doctor near you and pick a slot', p.primary, p.primarySoft, () => context.push(Routes.search())),
-        tile('video', 'Video consultation', 'Talk to a doctor from home in minutes', p.accent, p.accentSoft, () => context.push(Routes.search())),
+        tile('stethoscope', 'In-clinic visit · ${rupees(d.fee)}', 'See ${d.name} at ${practiceClinic.name}', p.primary, p.primarySoft, () => context.push(Routes.book(d.id, type: 'clinic'))),
+        tile('video', 'Video consultation · ${rupees(d.videoFee)}', 'Consult ${d.shortName} from home', p.accent, p.accentSoft, () => context.push(Routes.book(d.id, type: 'video'))),
         tile('test-tube-diagonal', 'Lab test at home', 'Free sample pickup, reports in 24 hrs', p.success, p.successSoft, () => context.push(Routes.labTests)),
-        tile('house-plus', 'Chat with clinic', 'Ask the front desk anything', p.warning, p.warningSoft, () => context.push(Routes.chat)),
+        tile('house-plus', 'Chat with clinic desk', 'Ask the front desk anything', p.warning, p.warningSoft, () => context.push(Routes.chat)),
       ]);
     },
   );
