@@ -71,7 +71,7 @@ class _DoctorDetailScreenState extends ConsumerState<DoctorDetailScreen> {
                     const SizedBox(width: 10),
                     Expanded(child: StatTile(icon: Icons.workspace_premium_rounded, value: '${d.experienceYears} yrs', label: 'Experience', color: p.accent, bg: p.accentSoft)),
                     const SizedBox(width: 10),
-                    Expanded(child: StatTile(icon: Icons.star_rounded, value: d.rating.toStringAsFixed(1), label: '${d.reviewCount} reviews', color: p.warning, bg: p.warningSoft)),
+                    Expanded(child: StatTile(icon: Icons.star_rounded, value: d.rating.toStringAsFixed(1), label: '${fmtCount(d.reviewCount)} reviews', color: p.warning, bg: p.warningSoft)),
                   ]).animate().fadeIn(delay: 80.ms, duration: 350.ms).slideY(begin: .05, end: 0),
                   const SizedBox(height: 24),
                   Text('How would you like to consult?', style: context.tt.titleMedium),

@@ -56,7 +56,7 @@ class _VideoCallScreenState extends ConsumerState<VideoCallScreen> {
   Doctor _doctor() {
     final appts = ref.read(appointmentsProvider).valueOrNull ?? const <Appointment>[];
     final a = appts.where((e) => e.id == widget.appointmentId).firstOrNull;
-    return doctorById(a?.doctorId ?? 'd1');
+    return doctorById(a?.doctorId ?? kPracticeDoctorId);
   }
 
   Future<void> _end(Doctor d) async {

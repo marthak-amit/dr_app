@@ -208,7 +208,7 @@ class RatingSummary extends StatelessWidget {
         Text(doctor.rating.toStringAsFixed(1), style: context.tt.displayMedium),
         Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < 5; i++) Icon(i < doctor.rating.round() ? Icons.star_rounded : Icons.star_outline_rounded, size: 16, color: AppColors.star)]),
         const SizedBox(height: 4),
-        Text('${doctor.reviewCount} reviews', style: context.tt.bodySmall),
+        Text('${fmtCount(doctor.reviewCount)} reviews', style: context.tt.bodySmall),
       ]),
       const SizedBox(width: 20),
       Expanded(

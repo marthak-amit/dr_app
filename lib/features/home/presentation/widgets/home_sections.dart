@@ -49,7 +49,7 @@ class DoctorHeroCard extends StatelessWidget {
                     Row(children: [
                       const Icon(Icons.star_rounded, size: 18, color: AppColors.star),
                       const SizedBox(width: 4),
-                      Flexible(child: Text('${d.rating.toStringAsFixed(1)}  ·  ${d.reviewCount} reviews', style: context.tt.labelMedium!.copyWith(color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      Flexible(child: Text('${d.rating.toStringAsFixed(1)}  ·  ${fmtCount(d.reviewCount)} reviews', style: context.tt.labelMedium!.copyWith(color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis)),
                     ]),
                   ]),
                 ),
@@ -391,7 +391,7 @@ class ReviewsCarousel extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text(d.rating.toStringAsFixed(1), style: context.tt.displaySmall!.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
                 Row(children: [for (var s = 0; s < 5; s++) Icon(s < d.rating.round() ? Icons.star_rounded : Icons.star_outline_rounded, size: 14, color: AppColors.star)]),
-                Text('${d.reviewCount} patient reviews', style: context.tt.labelMedium!.copyWith(color: Colors.white), maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text('${fmtCount(d.reviewCount)} patient reviews', style: context.tt.labelMedium!.copyWith(color: Colors.white), maxLines: 2, overflow: TextOverflow.ellipsis),
               ]),
             );
           }

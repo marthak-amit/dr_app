@@ -44,3 +44,5 @@ String greeting() {
 }
 
 String fmtFileSize(int kb) => kb >= 1024 ? '${(kb / 1024).toStringAsFixed(1)} MB' : '$kb KB';
+
+String fmtCount(num v) => _inr.format(v);
